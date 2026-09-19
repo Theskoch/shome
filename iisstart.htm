@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <title>Home Services Dashboard</title>
-    <link rel="stylesheet" href="css.css?v=3" />
+    <link rel="stylesheet" href="css.css?v=4" />
     <link rel="icon" href="/assets/favicon.ico" type="image/x-icon" />
   </head>
   <body>
@@ -400,6 +400,7 @@
         const card = document.createElement('button');
         card.className = 'service-card';
         card.type = 'button';
+        card.draggable = true;
         card.dataset.url = service.url;
         if (service.id) {
           card.id = service.id;
@@ -414,6 +415,7 @@
         const image = document.createElement('img');
         image.className = 'service-card__image';
         image.alt = service.title;
+        image.draggable = false;
         image.src = resolveIconUrl(service.icon);
         const handleImageError = () => {
           if (image.dataset.fallbackApplied === '1') {
@@ -456,6 +458,84 @@
 
         return card;
       };
+
+      // Drag & drop reordering (only active while isEditMode is on)
+      let draggedCardId = null;
+
+      const getDragTarget = (container, x, y) => {
+        const cards = Array.from(container.querySelectorAll('.service-card:not(.is-dragging)'));
+        let closest = { distance: Infinity, element: null, after: false };
+        cards.forEach(card => {
+          const box = card.getBoundingClientRect();
+          const centerX = box.left + box.width / 2;
+          const centerY = box.top + box.height / 2;
+          const distance = Math.hypot(x - centerX, y - centerY);
+          if (distance < closest.distance) {
+            closest = { distance, element: card, after: x > centerX };
+          }
+        });
+        return closest;
+      };
+
+      servicesGrid.addEventListener('dragstart', event => {
+        const card = event.target.closest('.service-card');
+        if (!card || !isEditMode) {
+          event.preventDefault();
+          return;
+        }
+        draggedCardId = card.id;
+        card.classList.add('is-dragging');
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', card.id);
+      });
+
+      servicesGrid.addEventListener('dragover', event => {
+        if (!isEditMode || !draggedCardId) {
+          return;
+        }
+        event.preventDefault();
+        const dragging = servicesGrid.querySelector('.is-dragging');
+        if (!dragging) {
+          return;
+        }
+        const { element, after } = getDragTarget(servicesGrid, event.clientX, event.clientY);
+        if (!element || element === dragging) {
+          return;
+        }
+        if (after) {
+          element.after(dragging);
+        } else {
+          element.before(dragging);
+        }
+      });
+
+      servicesGrid.addEventListener('drop', event => {
+        if (isEditMode) {
+          event.preventDefault();
+        }
+      });
+
+      servicesGrid.addEventListener('dragend', async () => {
+        const dragging = servicesGrid.querySelector('.is-dragging');
+        if (dragging) {
+          dragging.classList.remove('is-dragging');
+        }
+        if (!draggedCardId) {
+          return;
+        }
+        draggedCardId = null;
+        const newOrder = Array.from(servicesGrid.querySelectorAll('.service-card')).map(el => el.id);
+        const reordered = newOrder.map(id => services.find(service => service.id === id)).filter(Boolean);
+        if (reordered.length !== services.length) {
+          return;
+        }
+        services = reordered;
+        try {
+          await saveServices();
+        } catch (error) {
+          alert('Не удалось сохранить новый порядок сервисов');
+        }
+      });
 
       const applyBackground = url => {
         if (!url) {

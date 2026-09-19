@@ -239,6 +239,15 @@ option,
   transform: scale(0.98);
 }
 
+.services-grid.is-edit-mode .service-card {
+  cursor: grab;
+}
+
+.service-card.is-dragging {
+  opacity: 0.4;
+  cursor: grabbing;
+}
+
 .services-grid.is-removal-mode .service-card {
   position: relative;
 }
