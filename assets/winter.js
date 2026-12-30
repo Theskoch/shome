@@ -217,21 +217,36 @@
     treeSvg('winter-tree--5', '#15354e'),
     treeSvg('winter-tree--6', '#1a3e5a'),
     '</div>',
-    '<div class="winter-cat">',
-    '  <svg class="winter-cat__svg" viewBox="0 0 80 78" aria-hidden="true">',
-    '    <ellipse cx="44" cy="73" rx="22" ry="4" fill="#06182b" opacity=".3"/>',
-    '    <path d="M58 44 Q75 35 72 19 Q69 33 58 38 Z" fill="#d08a47" stroke="#9d5f2d" stroke-width="1.5"/>',
-    '    <ellipse cx="44" cy="54" rx="21" ry="14" fill="#d99653" stroke="#9d5f2d" stroke-width="1.5"/>',
-    '    <path d="M38 50 L48 49 M40 56 L51 55" stroke="#b87438" stroke-width="2.5" stroke-linecap="round"/>',
-    '    <path d="M45 63 Q44 69 48 71 L52 69 Q49 67 50 63 Z" fill="#c78242" stroke="#9d5f2d" stroke-width="1.5"/>',
-    '    <circle cx="27" cy="39" r="12" fill="#e0a15f" stroke="#9d5f2d" stroke-width="1.5"/>',
-    '    <path d="M17 33 L18 22 L25 29 Z M30 28 L36 21 L36 34 Z" fill="#d99653" stroke="#9d5f2d" stroke-width="1.5" stroke-linejoin="round"/>',
-    '    <path d="M18 32 L19 26 L23 30 Z M31 30 L34 25 L34 32 Z" fill="#f5cfa7"/>',
-    '    <circle cx="23" cy="38" r="1.7" fill="#26313d"/>',
-    '    <circle cx="33" cy="39" r="1.7" fill="#26313d"/>',
-    '    <path d="M22 44 Q25 47 29 44" fill="none" stroke="#7c4a2a" stroke-width="1.4" stroke-linecap="round"/>',
-    '    <path d="M15 42 H24 M29 43 H37" stroke="#f4e3c8" stroke-width="1.1" opacity=".85"/>',
-    '    <path class="winter-cat__stream" d="M31 58 Q14 55 7 42" fill="none" stroke="#ffd966" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="4 3"/>',
+    '<div class="winter-cat" data-winter-cat>',
+    '  <svg class="winter-cat__svg" viewBox="0 0 96 84" aria-hidden="true">',
+    '    <ellipse cx="48" cy="78" rx="27" ry="4" fill="#06182b" opacity=".3"/>',
+    '    <g class="cat-tail">',
+    '      <path d="M22 54 Q4 46 6 22 Q11 38 28 45 Z" fill="#d08a47" stroke="#9d5f2d" stroke-width="1.5"/>',
+    '    </g>',
+    '    <g class="cat-leg cat-leg--back-far">',
+    '      <path d="M29 64 L27 75 Q26 78 30 78 L34 78 Q36 78 35 75 L34 64 Z" fill="#b97238" stroke="#8f5428" stroke-width="1.3"/>',
+    '    </g>',
+    '    <g class="cat-leg cat-leg--front-far">',
+    '      <path d="M60 64 L61 75 Q61 78 65 78 L68 78 Q70 78 69 75 L67 64 Z" fill="#b97238" stroke="#8f5428" stroke-width="1.3"/>',
+    '    </g>',
+    '    <g class="cat-leg cat-leg--back-near">',
+    '      <path d="M35 64 L34 76 Q33 79 37 79 L41 79 Q43 79 42 76 L41 64 Z" fill="#d99653" stroke="#9d5f2d" stroke-width="1.4"/>',
+    '    </g>',
+    '    <g class="cat-leg cat-leg--front-near">',
+    '      <path d="M67 62 L68 75 Q68 79 72 79 L76 79 Q78 79 77 75 L74 62 Z" fill="#d99653" stroke="#9d5f2d" stroke-width="1.4"/>',
+    '    </g>',
+    '    <ellipse cx="46" cy="56" rx="26" ry="15" fill="#d99653" stroke="#9d5f2d" stroke-width="1.5"/>',
+    '    <path d="M36 47 L46 46 M38 54 L49 53 M40 61 L48 60" stroke="#b87438" stroke-width="2.5" stroke-linecap="round"/>',
+    '    <circle cx="71" cy="39" r="14" fill="#e0a15f" stroke="#9d5f2d" stroke-width="1.5"/>',
+    '    <path d="M60 29 L62 15 L70 26 Z M74 26 L82 15 L83 30 Z" fill="#d99653" stroke="#9d5f2d" stroke-width="1.5" stroke-linejoin="round"/>',
+    '    <path d="M62 27 L63 20 L67 26 Z M76 26 L80 20 L81 28 Z" fill="#f5cfa7"/>',
+    '    <circle cx="77" cy="38" r="1.9" fill="#26313d"/>',
+    '    <circle cx="84" cy="43" r="2" fill="#c9786b"/>',
+    '    <path d="M78 48 Q82 50 85 47" fill="none" stroke="#7c4a2a" stroke-width="1.4" stroke-linecap="round"/>',
+    '    <path d="M82 43 L92 40 M82 45 L93 46 M72 45 L62 48 M73 47 L63 54" stroke="#f4e3c8" stroke-width="1.1" stroke-linecap="round" opacity=".9"/>',
+    '    <path class="winter-cat__stream" d="M22 60 Q12 60 5 68" fill="none" stroke="#ffd84d" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="5 3"/>',
+    '    <path class="winter-cat__stream" d="M22 65 Q14 69 8 71" fill="none" stroke="#ffd84d" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 4"/>',
+    '    <ellipse class="winter-cat__puddle" cx="7" cy="76" rx="5" ry="1.8" fill="#ffd966"/>',
     '  </svg>',
     '</div>',
     '<div class="winter-drift winter-drift--back"></div>',
@@ -378,22 +393,27 @@
     '      <rect x="270" y="44" width="26" height="35" rx="4" fill="#1b4566" stroke="#a9cbe8" stroke-width="2"/>',
     '      <rect x="261" y="37" width="44" height="12" rx="6" fill="#f1f9ff" stroke="#bcd8f1" stroke-width="1.5"/>',
     '      <path d="M263 42 Q283 36 303 42" fill="none" stroke="#ffffff" stroke-width="3" opacity=".9"/>',
-    '      <rect x="196" y="116" width="120" height="12" rx="5" fill="#14344d"/>',
+    '      <rect x="160" y="116" width="155" height="12" rx="5" fill="#14344d"/>',
     '      <rect x="307" y="69" width="18" height="28" rx="5" fill="#173d5b" stroke="#a9cbe8" stroke-width="1.5"/>',
     '      <circle cx="335" cy="84" r="22" fill="url(#wGlow)" class="winter-train__glow"/>',
     '      <circle cx="335" cy="84" r="11" fill="#ffe9a6" stroke="#b68b35" stroke-width="2"/>',
     '      <circle cx="335" cy="84" r="5" fill="#fffbe8"/>',
     '      <path d="M311 121 L357 132 L357 141 H301 Z" fill="#16364f" stroke="#a9cbe8" stroke-width="1.5" stroke-linejoin="round"/>',
     '      <path d="M318 124 L350 132" stroke="#c94848" stroke-width="4"/>',
-    '      <g class="winter-wheel" style="transform-origin:222px 132px">',
-    '        <circle cx="222" cy="132" r="17" fill="#102a40" stroke="#d5e6f7" stroke-width="3"/>',
-    '        <path d="M222 117 V147 M207 132 H237 M211 121 L233 143 M233 121 L211 143" stroke="#8fb4d4" stroke-width="2"/>',
-    '        <circle cx="222" cy="132" r="4.5" fill="#e7f3ff"/>',
+    '      <g class="winter-wheel" style="transform-origin:174px 132px">',
+    '        <circle cx="174" cy="132" r="17" fill="#102a40" stroke="#d5e6f7" stroke-width="3"/>',
+    '        <path d="M174 117 V147 M159 132 H189 M163 121 L185 143 M185 121 L163 143" stroke="#8fb4d4" stroke-width="2"/>',
+    '        <circle cx="174" cy="132" r="4.5" fill="#e7f3ff"/>',
     '      </g>',
-    '      <g class="winter-wheel" style="transform-origin:258px 132px">',
-    '        <circle cx="258" cy="132" r="17" fill="#102a40" stroke="#d5e6f7" stroke-width="3"/>',
-    '        <path d="M258 117 V147 M243 132 H273 M247 121 L269 143 M269 121 L247 143" stroke="#8fb4d4" stroke-width="2"/>',
-    '        <circle cx="258" cy="132" r="4.5" fill="#e7f3ff"/>',
+    '      <g class="winter-wheel" style="transform-origin:214px 132px">',
+    '        <circle cx="214" cy="132" r="17" fill="#102a40" stroke="#d5e6f7" stroke-width="3"/>',
+    '        <path d="M214 117 V147 M199 132 H229 M203 121 L225 143 M225 121 L203 143" stroke="#8fb4d4" stroke-width="2"/>',
+    '        <circle cx="214" cy="132" r="4.5" fill="#e7f3ff"/>',
+    '      </g>',
+    '      <g class="winter-wheel" style="transform-origin:254px 132px">',
+    '        <circle cx="254" cy="132" r="17" fill="#102a40" stroke="#d5e6f7" stroke-width="3"/>',
+    '        <path d="M254 117 V147 M239 132 H269 M243 121 L265 143 M265 121 L243 143" stroke="#8fb4d4" stroke-width="2"/>',
+    '        <circle cx="254" cy="132" r="4.5" fill="#e7f3ff"/>',
     '      </g>',
     '      <g class="winter-wheel" style="transform-origin:294px 132px">',
     '        <circle cx="294" cy="132" r="17" fill="#102a40" stroke="#d5e6f7" stroke-width="3"/>',
@@ -404,9 +424,10 @@
     '        <circle cx="330" cy="136" r="12" fill="#102a40" stroke="#d5e6f7" stroke-width="3"/>',
     '        <circle cx="330" cy="136" r="4" fill="#e7f3ff"/>',
     '      </g>',
-    '      <rect x="214" y="127" width="118" height="4" rx="2" fill="#c9dff5"/>',
-    '      <circle cx="222" cy="129" r="3" fill="#c94848"/>',
-    '      <circle cx="258" cy="129" r="3" fill="#c94848"/>',
+    '      <rect x="164" y="127" width="136" height="4" rx="2" fill="#c9dff5"/>',
+    '      <circle cx="174" cy="129" r="3" fill="#c94848"/>',
+    '      <circle cx="214" cy="129" r="3" fill="#c94848"/>',
+    '      <circle cx="254" cy="129" r="3" fill="#c94848"/>',
     '      <circle cx="294" cy="129" r="3" fill="#c94848"/>',
     '    </g>',
     '  </svg>',
@@ -419,6 +440,7 @@
   var snowmanEl = scene.querySelector('[data-winter-snowman]');
   var buildersEl = scene.querySelector('[data-winter-builders]');
   var chimneyEl = scene.querySelector('[data-winter-chimney]');
+  var catEl = scene.querySelector('[data-winter-cat]');
 
   /* ------------------------------------------------------------------ */
   /* Santa layer (behind the cards)                                      */
@@ -559,12 +581,59 @@
   var trainWidth = 0;
   var viewportWidth = 0;
   var snowmanLeft = 0;
+  var catWidth = 58;
+  var catTargetLeft = 0;
+  var catStartX = -200;
+  var catExitX = 2000;
+  var catWalkStartMs = 4800;
+  var catArriveMs = 9200;
+  var catPeeEndMs = 16800;
+  var catExitEndMs = 21300;
 
   function measureScene() {
     viewportWidth = window.innerWidth || 1;
     trainWidth = trainEl.offsetWidth || 360;
     var rect = snowmanEl.getBoundingClientRect();
     snowmanLeft = rect.left;
+    if (catEl) {
+      catWidth = catEl.offsetWidth || 58;
+      catTargetLeft = catEl.offsetLeft || 0;
+      catStartX = -(catTargetLeft + catWidth + 40);
+      catExitX = viewportWidth - catTargetLeft + 40;
+    }
+  }
+
+  function updateCat(pos) {
+    if (!catEl) {
+      return;
+    }
+    var x = catStartX;
+    var visible = false;
+    var walking = false;
+    var peeing = false;
+
+    if (pos >= catWalkStartMs && pos < catArriveMs) {
+      var walkIn = (pos - catWalkStartMs) / (catArriveMs - catWalkStartMs);
+      x = catStartX + (0 - catStartX) * walkIn;
+      visible = true;
+      walking = true;
+    } else if (pos >= catArriveMs && pos < catPeeEndMs) {
+      x = 0;
+      visible = true;
+      peeing = true;
+    } else if (pos >= catPeeEndMs && pos < catExitEndMs) {
+      var walkOut = (pos - catPeeEndMs) / (catExitEndMs - catPeeEndMs);
+      x = 0 + (catExitX - 0) * walkOut;
+      visible = true;
+      walking = true;
+    } else if (pos >= catExitEndMs) {
+      x = catExitX;
+    }
+
+    catEl.style.transform = 'translate3d(' + x.toFixed(1) + 'px, 0, 0)';
+    catEl.style.opacity = visible ? '1' : '0';
+    catEl.classList.toggle('is-walking', walking);
+    catEl.classList.toggle('is-peeing', peeing);
   }
 
   function spawnPuff(className, x, y, styles) {
@@ -696,6 +765,7 @@
       var elapsed = now - startTime;
       var cycle = Math.floor(elapsed / cycleMs);
       var pos = elapsed - cycle * cycleMs;
+      updateCat(pos);
 
       if (cycle !== lastCycle) {
         lastCycle = cycle;
@@ -745,6 +815,7 @@
     trainEl.style.transform = 'translate3d(' + Math.max(20, (window.innerWidth - trainWidth) / 2) + 'px, 0, 0)';
   } else {
     trainEl.style.transform = 'translate3d(' + (-trainWidth - 200) + 'px, 0, 0)';
+    updateCat(0);
     drawSnow(0, 0);
     santaNextAt = performance.now();
     window.requestAnimationFrame(frame);

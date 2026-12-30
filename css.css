@@ -6,6 +6,24 @@
   font-display: swap;
 }
 
+/* Прокрутка при нехватке высоты, но без видимого ползунка */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 /* Базовое оформление страницы */
 body {
   background-color: #4a4a4a;
@@ -16,11 +34,14 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
   min-height: 100vh;
+  box-sizing: border-box;
   margin: 0;
   display: flex;
   justify-content: center;
   padding-top: 30px;
-  overflow: hidden;
+  padding-bottom: 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
   color: #ffffff;
   font-family: "Yantramanav Thin", sans-serif;
 }
@@ -719,17 +740,18 @@ body.winter-theme .upload-preview__item {
   opacity: 0.72;
 }
 
-/* Кот под ёлкой: пописает и убегает */
+/* Кот под ёлкой: идёт лапками к ёлочке, писает попой к ней и уходит */
 .winter-cat {
   position: absolute;
-  left: calc(12% + 42px);
-  bottom: 36px;
-  width: 56px;
+  left: calc(12% + 53px);
+  bottom: 34px;
+  width: 58px;
   z-index: 3;
+  opacity: 0;
   pointer-events: none;
-  transform-origin: center bottom;
+  transform: translate3d(-200px, 0, 0);
+  will-change: transform;
   filter: drop-shadow(0 4px 5px rgba(4, 18, 34, 0.28));
-  animation: winter-cat-cycle 22s ease-in-out infinite;
 }
 
 .winter-cat__svg {
@@ -739,58 +761,87 @@ body.winter-theme .upload-preview__item {
   overflow: visible;
 }
 
-.winter-cat__stream {
+.winter-cat .cat-tail {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+}
+
+.winter-cat .cat-leg {
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.winter-cat.is-walking .winter-cat__svg {
+  animation: cat-walk-bob 0.3s ease-in-out infinite alternate;
+}
+
+.winter-cat.is-walking .cat-leg--back-near,
+.winter-cat.is-walking .cat-leg--front-far {
+  animation: cat-leg-forward 0.3s ease-in-out infinite alternate;
+}
+
+.winter-cat.is-walking .cat-leg--back-far,
+.winter-cat.is-walking .cat-leg--front-near {
+  animation: cat-leg-back 0.3s ease-in-out infinite alternate;
+}
+
+.winter-cat.is-peeing .cat-tail {
+  animation: cat-tail-wiggle 0.55s ease-in-out infinite alternate;
+}
+
+.winter-cat__stream,
+.winter-cat__puddle {
   opacity: 0;
-  animation: winter-cat-stream 22s linear infinite;
 }
 
-@keyframes winter-cat-cycle {
-  0% {
-    transform: translate(-14px, 0) rotate(0deg);
-    opacity: 0;
+.winter-cat.is-peeing .winter-cat__stream {
+  opacity: 0.95;
+  animation: cat-stream-flow 0.35s linear infinite;
+}
+
+.winter-cat.is-peeing .winter-cat__puddle {
+  opacity: 0.8;
+}
+
+@keyframes cat-walk-bob {
+  from {
+    transform: translateY(0);
   }
-  2%,
-  40% {
-    transform: translate(0, 0) rotate(0deg);
-    opacity: 1;
-  }
-  43% {
-    transform: translate(-2px, -2px) rotate(-4deg);
-    opacity: 1;
-  }
-  46% {
-    transform: translate(10px, -5px) rotate(4deg);
-    opacity: 1;
-  }
-  50% {
-    transform: translate(54px, -9px) rotate(-6deg);
-    opacity: 1;
-  }
-  55% {
-    transform: translate(132px, -3px) rotate(4deg);
-    opacity: 0.95;
-  }
-  59%,
-  100% {
-    transform: translate(220px, 0) rotate(0deg);
-    opacity: 0;
+  to {
+    transform: translateY(-2px);
   }
 }
 
-@keyframes winter-cat-stream {
-  0%,
-  3% {
-    opacity: 0;
-    stroke-dashoffset: 12;
+@keyframes cat-leg-forward {
+  from {
+    transform: rotate(22deg);
   }
-  7%,
-  38% {
-    opacity: 0.9;
-    stroke-dashoffset: 0;
+  to {
+    transform: rotate(-22deg);
   }
-  43%,
-  100% {
-    opacity: 0;
+}
+
+@keyframes cat-leg-back {
+  from {
+    transform: rotate(-22deg);
+  }
+  to {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes cat-tail-wiggle {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes cat-stream-flow {
+  to {
+    stroke-dashoffset: -16;
   }
 }
 
@@ -1683,6 +1734,7 @@ body.winter-theme .upload-preview__item {
   .winter-train.is-moving .winter-train__glow,
   .winter-cat,
   .winter-cat__stream,
+  .winter-cat__puddle,
   .winter-builder,
   .winter-builders__snowball,
   .winter-smoke,
@@ -1698,7 +1750,8 @@ body.winter-theme .upload-preview__item {
     opacity: 1;
     transform: none;
   }
-  .winter-cat__stream {
+  .winter-cat__stream,
+  .winter-cat__puddle {
     opacity: 0.85;
   }
 }
@@ -1746,9 +1799,9 @@ body.winter-theme .upload-preview__item {
   }
 
   .winter-cat {
-    left: calc(10% + 26px);
-    bottom: 26px;
-    width: 38px;
+    left: calc(10% + 38px);
+    bottom: 28px;
+    width: 42px;
   }
 
   .winter-track {
