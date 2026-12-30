@@ -672,20 +672,126 @@ body.winter-theme .upload-preview__item {
 .winter-tree {
   position: absolute;
   bottom: 46px;
-  width: 96px;
   height: auto;
   opacity: 0.82;
   filter: drop-shadow(0 6px 10px rgba(4, 19, 35, 0.35));
 }
 
-.winter-tree--left {
-  left: 4.5%;
+.winter-tree--1 {
+  left: 2%;
+  width: 86px;
+  bottom: 48px;
+  opacity: 0.78;
 }
 
-.winter-tree--right {
-  right: 5%;
-  width: 82px;
+.winter-tree--2 {
+  left: 12%;
+  width: 112px;
+  bottom: 44px;
+  opacity: 0.92;
+}
+
+.winter-tree--3 {
+  left: 26%;
+  width: 68px;
+  bottom: 42px;
+  opacity: 0.72;
+}
+
+.winter-tree--4 {
+  right: 21%;
+  width: 76px;
+  bottom: 42px;
   opacity: 0.76;
+}
+
+.winter-tree--5 {
+  right: 7%;
+  width: 118px;
+  bottom: 44px;
+  opacity: 0.88;
+}
+
+.winter-tree--6 {
+  right: 1%;
+  width: 82px;
+  bottom: 47px;
+  opacity: 0.72;
+}
+
+/* Кот под ёлкой: пописает и убегает */
+.winter-cat {
+  position: absolute;
+  left: calc(12% + 42px);
+  bottom: 36px;
+  width: 56px;
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 4px 5px rgba(4, 18, 34, 0.28));
+  animation: winter-cat-cycle 22s ease-in-out infinite;
+}
+
+.winter-cat__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.winter-cat__stream {
+  opacity: 0;
+  animation: winter-cat-stream 22s linear infinite;
+}
+
+@keyframes winter-cat-cycle {
+  0% {
+    transform: translate(-14px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  2%,
+  40% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  43% {
+    transform: translate(-2px, -2px) rotate(-4deg);
+    opacity: 1;
+  }
+  46% {
+    transform: translate(10px, -5px) rotate(4deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(54px, -9px) rotate(-6deg);
+    opacity: 1;
+  }
+  55% {
+    transform: translate(132px, -3px) rotate(4deg);
+    opacity: 0.95;
+  }
+  59%,
+  100% {
+    transform: translate(220px, 0) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+@keyframes winter-cat-stream {
+  0%,
+  3% {
+    opacity: 0;
+    stroke-dashoffset: 12;
+  }
+  7%,
+  38% {
+    opacity: 0.9;
+    stroke-dashoffset: 0;
+  }
+  43%,
+  100% {
+    opacity: 0;
+  }
 }
 
 /* Сугробы */
@@ -814,10 +920,6 @@ body.winter-theme .upload-preview__item {
   animation: winter-glow-pulse 1.3s ease-in-out infinite;
 }
 
-.winter-train.is-moving .winter-train__puffs {
-  animation: winter-puffs-drift 1.1s ease-in-out infinite alternate;
-}
-
 @keyframes winter-wheel-spin {
   to {
     transform: rotate(360deg);
@@ -833,17 +935,6 @@ body.winter-theme .upload-preview__item {
   50% {
     opacity: 1;
     transform: scale(1.12);
-  }
-}
-
-@keyframes winter-puffs-drift {
-  from {
-    transform: translate(0, 0);
-    opacity: 0.75;
-  }
-  to {
-    transform: translate(-10px, -9px);
-    opacity: 0.35;
   }
 }
 
@@ -870,46 +961,116 @@ body.winter-theme .upload-preview__item {
   transform-origin: center;
 }
 
-.winter-snowman.is-returning {
-  animation: snowman-return 0.85s cubic-bezier(0.2, 1.35, 0.36, 1) both;
-}
-
 .winter-snowman.is-hit .snowman__part--base {
-  animation: snowman-base-hit 0.75s ease-out forwards;
+  animation: snowman-base-hit 0.7s ease-out forwards;
 }
 
 .winter-snowman.is-hit .snowman__part--body {
-  animation: snowman-body-hit 1.25s cubic-bezier(0.2, 0.65, 0.3, 1) forwards;
+  animation: snowman-body-hit 1.3s cubic-bezier(0.2, 0.65, 0.3, 1) forwards;
 }
 
 .winter-snowman.is-hit .snowman__part--middle {
-  animation: snowman-middle-hit 1.15s cubic-bezier(0.18, 0.62, 0.3, 1) forwards;
+  animation: snowman-middle-hit 1.2s cubic-bezier(0.18, 0.62, 0.3, 1) forwards;
 }
 
 .winter-snowman.is-hit .snowman__part--head {
-  animation: snowman-head-hit 1.4s cubic-bezier(0.16, 0.72, 0.28, 1) forwards;
+  animation: snowman-head-hit 1.45s cubic-bezier(0.16, 0.72, 0.28, 1) forwards;
 }
 
-.winter-snowman.is-hit .snowman__part--nose {
-  animation: snowman-nose-hit 1.2s cubic-bezier(0.18, 0.7, 0.3, 1) forwards;
-}
-
-.winter-snowman.is-hit .snowman__part--arm-left {
-  animation: snowman-arm-left-hit 1.1s ease-out forwards;
-}
-
-.winter-snowman.is-hit .snowman__part--arm-right {
-  animation: snowman-arm-right-hit 1.1s ease-out forwards;
+.winter-snowman.is-hit .snowman__part--hat {
+  animation: snowman-hat-hit 1.65s cubic-bezier(0.16, 0.62, 0.3, 1) forwards;
 }
 
 .winter-snowman.is-hit .snowman__part--scarf {
-  animation: snowman-scarf-hit 1.3s cubic-bezier(0.18, 0.65, 0.3, 1) forwards;
+  animation: snowman-scarf-hit 1.45s cubic-bezier(0.18, 0.65, 0.3, 1) forwards;
+}
+
+.winter-snowman.is-hit .snowman__part--nose {
+  animation: snowman-nose-hit 1.25s cubic-bezier(0.18, 0.7, 0.3, 1) forwards;
+}
+
+.winter-snowman.is-hit .snowman__part--arm-left {
+  animation: snowman-arm-left-hit 1.15s ease-out forwards;
+}
+
+.winter-snowman.is-hit .snowman__part--arm-right {
+  animation: snowman-arm-right-hit 1.15s ease-out forwards;
+}
+
+.winter-snowman.is-hit .snowman__part--button-1 {
+  animation: snowman-button-1-hit 1s ease-out forwards;
+}
+
+.winter-snowman.is-hit .snowman__part--button-2 {
+  animation: snowman-button-2-hit 1s ease-out forwards;
+}
+
+.winter-snowman.is-hit .snowman__part--button-3 {
+  animation: snowman-button-3-hit 1.05s ease-out forwards;
+}
+
+.winter-snowman.is-hit .snowman__part--button-4 {
+  animation: snowman-button-4-hit 1.05s ease-out forwards;
+}
+
+/* Сборка снеговика детьми */
+.winter-snowman.is-building .snowman__part {
+  animation: snowman-build-pop 0.7s cubic-bezier(0.2, 1.45, 0.36, 1) both;
+}
+
+.winter-snowman.is-building .snowman__part--base {
+  animation-delay: 0.25s;
+}
+
+.winter-snowman.is-building .snowman__part--body {
+  animation-delay: 0.75s;
+}
+
+.winter-snowman.is-building .snowman__part--button-3 {
+  animation-delay: 1.05s;
+}
+
+.winter-snowman.is-building .snowman__part--button-4 {
+  animation-delay: 1.2s;
+}
+
+.winter-snowman.is-building .snowman__part--middle {
+  animation-delay: 1.45s;
+}
+
+.winter-snowman.is-building .snowman__part--button-1 {
+  animation-delay: 1.82s;
+}
+
+.winter-snowman.is-building .snowman__part--button-2 {
+  animation-delay: 1.98s;
+}
+
+.winter-snowman.is-building .snowman__part--head {
+  animation-delay: 2.15s;
+}
+
+.winter-snowman.is-building .snowman__part--arm-left,
+.winter-snowman.is-building .snowman__part--arm-right {
+  animation-delay: 2.35s;
+}
+
+.winter-snowman.is-building .snowman__part--scarf {
+  animation-delay: 2.45s;
+}
+
+.winter-snowman.is-building .snowman__part--nose {
+  animation-delay: 2.6s;
+}
+
+.winter-snowman.is-building .snowman__part--hat {
+  animation-delay: 2.72s;
 }
 
 @keyframes snowman-base-hit {
   to {
-    transform: scale(1.28, 0.32);
-    opacity: 0.25;
+    transform: scale(1.3, 0.3);
+    opacity: 0.22;
   }
 }
 
@@ -919,11 +1080,11 @@ body.winter-theme .upload-preview__item {
     opacity: 1;
   }
   32% {
-    transform: translate(26px, -12px) rotate(-30deg);
+    transform: translate(28px, -12px) rotate(-32deg);
     opacity: 1;
   }
   100% {
-    transform: translate(128px, -6px) rotate(210deg) scale(0.62);
+    transform: translate(128px, -4px) rotate(230deg) scale(0.56);
     opacity: 0;
   }
 }
@@ -934,11 +1095,11 @@ body.winter-theme .upload-preview__item {
     opacity: 1;
   }
   35% {
-    transform: translate(42px, -42px) rotate(55deg);
+    transform: translate(44px, -46px) rotate(65deg);
     opacity: 1;
   }
   100% {
-    transform: translate(165px, -78px) rotate(-210deg) scale(0.5);
+    transform: translate(176px, -82px) rotate(-230deg) scale(0.46);
     opacity: 0;
   }
 }
@@ -949,11 +1110,49 @@ body.winter-theme .upload-preview__item {
     opacity: 1;
   }
   42% {
-    transform: translate(108px, -112px) rotate(145deg);
+    transform: translate(112px, -128px) rotate(155deg);
     opacity: 1;
   }
   100% {
-    transform: translate(235px, -28px) rotate(430deg) scale(0.72);
+    transform: translate(242px, -14px) rotate(470deg) scale(0.68);
+    opacity: 0;
+  }
+}
+
+@keyframes snowman-hat-hit {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  28% {
+    transform: translate(52px, -122px) rotate(-55deg);
+    opacity: 1;
+  }
+  62% {
+    transform: translate(166px, -190px) rotate(195deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(352px, 44px) rotate(650deg) scale(0.78);
+    opacity: 0;
+  }
+}
+
+@keyframes snowman-scarf-hit {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(58px, -92px) rotate(30deg);
+    opacity: 1;
+  }
+  65% {
+    transform: translate(168px, -108px) rotate(195deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(294px, 44px) rotate(460deg) scale(0.85);
     opacity: 0;
   }
 }
@@ -963,8 +1162,12 @@ body.winter-theme .upload-preview__item {
     transform: translate(0, 0) rotate(0deg);
     opacity: 1;
   }
+  35% {
+    transform: translate(100px, -92px) rotate(-120deg);
+    opacity: 1;
+  }
   100% {
-    transform: translate(205px, -92px) rotate(-310deg);
+    transform: translate(254px, -116px) rotate(-520deg) scale(0.78);
     opacity: 0;
   }
 }
@@ -975,7 +1178,7 @@ body.winter-theme .upload-preview__item {
     opacity: 1;
   }
   100% {
-    transform: translate(-84px, -58px) rotate(-175deg);
+    transform: translate(-108px, -68px) rotate(-188deg);
     opacity: 0;
   }
 }
@@ -986,34 +1189,428 @@ body.winter-theme .upload-preview__item {
     opacity: 1;
   }
   100% {
-    transform: translate(98px, -68px) rotate(165deg);
+    transform: translate(126px, -80px) rotate(178deg);
     opacity: 0;
   }
 }
 
-@keyframes snowman-scarf-hit {
+@keyframes snowman-button-1-hit {
   0% {
     transform: translate(0, 0) rotate(0deg);
     opacity: 1;
   }
   100% {
-    transform: translate(145px, -124px) rotate(195deg);
+    transform: translate(-44px, -108px) rotate(-320deg) scale(0.35);
     opacity: 0;
   }
 }
 
-@keyframes snowman-return {
+@keyframes snowman-button-2-hit {
   0% {
-    transform: scale(0.55, 0.06);
-    opacity: 0.2;
-  }
-  60% {
-    transform: scale(1.07, 0.95);
+    transform: translate(0, 0) rotate(0deg);
     opacity: 1;
   }
   100% {
-    transform: scale(1, 1);
+    transform: translate(32px, -122px) rotate(280deg) scale(0.35);
+    opacity: 0;
+  }
+}
+
+@keyframes snowman-button-3-hit {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
     opacity: 1;
+  }
+  100% {
+    transform: translate(86px, -88px) rotate(360deg) scale(0.35);
+    opacity: 0;
+  }
+}
+
+@keyframes snowman-button-4-hit {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(144px, -52px) rotate(-300deg) scale(0.35);
+    opacity: 0;
+  }
+}
+
+@keyframes snowman-build-pop {
+  0% {
+    transform: translateY(8px) scale(0.08);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(0) scale(1.08, 0.94);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+    opacity: 1;
+  }
+}
+
+/* Дети, которые лепят снеговика заново */
+.winter-builders {
+  position: absolute;
+  left: calc(68% - 72px);
+  bottom: 28px;
+  width: 286px;
+  height: 152px;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.winter-builder {
+  position: absolute;
+  bottom: 0;
+  width: 60px;
+  height: auto;
+  opacity: 0;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 5px 6px rgba(4, 18, 34, 0.3));
+}
+
+.winter-builder--1 {
+  left: 0;
+}
+
+.winter-builder--2 {
+  left: 96px;
+}
+
+.winter-builder--3 {
+  left: 196px;
+  width: 56px;
+}
+
+.winter-builders__snowball {
+  position: absolute;
+  left: 72px;
+  bottom: 2px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #dcefff 64%, #b8d7f2 100%);
+  box-shadow: 0 4px 7px rgba(4, 18, 34, 0.25);
+  opacity: 0;
+}
+
+.winter-builders.is-active .winter-builder--1 {
+  animation: builder-left 6.1s ease-in-out both;
+}
+
+.winter-builders.is-active .winter-builder--2 {
+  animation: builder-right 6.1s ease-in-out both;
+}
+
+.winter-builders.is-active .winter-builder--3 {
+  animation: builder-right-far 6.1s ease-in-out both;
+}
+
+.winter-builders.is-active .winter-builders__snowball {
+  animation: builder-snowball 6.1s ease-in-out both;
+}
+
+.winter-builder .kid-arm-left,
+.winter-builder .kid-arm-right {
+  transform-box: view-box;
+}
+
+.winter-builder .kid-arm-left {
+  transform-origin: 20px 58px;
+}
+
+.winter-builder .kid-arm-right {
+  transform-origin: 44px 58px;
+}
+
+.winter-builders.is-active .winter-builder .kid-arm-left {
+  animation: kid-arm-left-work 0.48s ease-in-out infinite alternate;
+}
+
+.winter-builders.is-active .winter-builder .kid-arm-right {
+  animation: kid-arm-right-work 0.48s ease-in-out infinite alternate;
+}
+
+@keyframes builder-left {
+  0% {
+    transform: translate(-160px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  16% {
+    transform: translate(-4px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  22% {
+    transform: translate(0, -4px) rotate(-4deg);
+  }
+  30% {
+    transform: translate(0, 0) rotate(3deg);
+  }
+  38% {
+    transform: translate(0, -5px) rotate(-4deg);
+  }
+  46% {
+    transform: translate(0, 0) rotate(3deg);
+  }
+  54% {
+    transform: translate(0, -5px) rotate(-4deg);
+  }
+  62% {
+    transform: translate(0, 0) rotate(2deg);
+  }
+  72% {
+    transform: translate(0, -3px) rotate(-3deg);
+    opacity: 1;
+  }
+  78% {
+    transform: translate(-8px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(-170px, 0) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+@keyframes builder-right {
+  0% {
+    transform: translate(170px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  16% {
+    transform: translate(4px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  22% {
+    transform: translate(0, -4px) rotate(4deg);
+  }
+  30% {
+    transform: translate(0, 0) rotate(-3deg);
+  }
+  38% {
+    transform: translate(0, -5px) rotate(4deg);
+  }
+  46% {
+    transform: translate(0, 0) rotate(-3deg);
+  }
+  54% {
+    transform: translate(0, -5px) rotate(4deg);
+  }
+  62% {
+    transform: translate(0, 0) rotate(-2deg);
+  }
+  72% {
+    transform: translate(0, -3px) rotate(3deg);
+    opacity: 1;
+  }
+  78% {
+    transform: translate(8px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(180px, 0) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+@keyframes builder-right-far {
+  0% {
+    transform: translate(210px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  16% {
+    transform: translate(6px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  22% {
+    transform: translate(0, -4px) rotate(4deg);
+  }
+  30% {
+    transform: translate(0, 0) rotate(-3deg);
+  }
+  38% {
+    transform: translate(0, -5px) rotate(4deg);
+  }
+  46% {
+    transform: translate(0, 0) rotate(-3deg);
+  }
+  54% {
+    transform: translate(0, -5px) rotate(4deg);
+  }
+  62% {
+    transform: translate(0, 0) rotate(-2deg);
+  }
+  72% {
+    transform: translate(0, -3px) rotate(3deg);
+    opacity: 1;
+  }
+  78% {
+    transform: translate(10px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translate(220px, 0) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+@keyframes builder-snowball {
+  0% {
+    transform: translate(-150px, 0) scale(0.2);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  20% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  35% {
+    transform: translate(16px, -2px) scale(1.15) rotate(90deg);
+    opacity: 1;
+  }
+  55% {
+    transform: translate(42px, -38px) scale(0.9) rotate(180deg);
+    opacity: 1;
+  }
+  64% {
+    transform: translate(50px, -52px) scale(0.1) rotate(220deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(50px, -52px) scale(0.1) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes kid-arm-left-work {
+  from {
+    transform: rotate(8deg);
+  }
+  to {
+    transform: rotate(-38deg);
+  }
+}
+
+@keyframes kid-arm-right-work {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(38deg);
+  }
+}
+
+/* Дед Мороз на заднем фоне (z-index ниже плашек .page = 20) */
+.winter-santa-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.winter-santa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(250px, 30vw, 400px);
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  will-change: transform;
+}
+
+.winter-santa.is-visible {
+  opacity: 1;
+}
+
+.winter-santa__flip {
+  position: relative;
+  transform-origin: center;
+}
+
+.winter-santa__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 14px rgba(4, 18, 34, 0.35));
+}
+
+.winter-santa__gift-anchor {
+  position: absolute;
+  left: 35%;
+  top: 66%;
+  width: 2px;
+  height: 2px;
+}
+
+.winter-gift {
+  position: absolute;
+  width: var(--s, 18px);
+  height: calc(var(--s, 18px) * 0.82);
+  border-radius: 3px;
+  background: var(--gift-a, #c43d3d);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  animation: winter-gift-fall 2.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.winter-gift::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  width: 18%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: var(--gift-b, #f0c35a);
+}
+
+.winter-gift::after {
+  content: "";
+  position: absolute;
+  top: 42%;
+  left: -2px;
+  right: -2px;
+  height: 18%;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background: var(--gift-b, #f0c35a);
+}
+
+@keyframes winter-gift-fall {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 70vh))) rotate(var(--rot, 180deg)) scale(1);
+    opacity: 0;
   }
 }
 
@@ -1052,6 +1649,12 @@ body.winter-theme .upload-preview__item {
   animation: winter-puff-burst 0.95s cubic-bezier(0.16, 0.62, 0.3, 1) forwards;
 }
 
+.winter-chunk {
+  border-radius: 28% 72% 58% 42% / 42% 36% 64% 58%;
+  background: linear-gradient(145deg, #ffffff 0%, #d9edff 70%, #bcd9f2 100%);
+  animation: winter-puff-burst 1.15s cubic-bezier(0.16, 0.62, 0.3, 1) forwards;
+}
+
 @keyframes winter-smoke-rise {
   0% {
     transform: translate(-50%, -50%) scale(0.35);
@@ -1078,14 +1681,25 @@ body.winter-theme .upload-preview__item {
 @media (prefers-reduced-motion: reduce) {
   .winter-train.is-moving .winter-wheel,
   .winter-train.is-moving .winter-train__glow,
-  .winter-train.is-moving .winter-train__puffs,
+  .winter-cat,
+  .winter-cat__stream,
+  .winter-builder,
+  .winter-builders__snowball,
   .winter-smoke,
   .winter-puff {
     animation: none !important;
   }
   .winter-smoke,
-  .winter-puff {
+  .winter-puff,
+  .winter-builders {
     display: none;
+  }
+  .winter-cat {
+    opacity: 1;
+    transform: none;
+  }
+  .winter-cat__stream {
+    opacity: 0.85;
   }
 }
 
@@ -1097,11 +1711,44 @@ body.winter-theme .upload-preview__item {
 
   .winter-tree {
     bottom: 36px;
-    width: 66px;
   }
 
-  .winter-tree--right {
-    width: 58px;
+  .winter-tree--1 {
+    left: 1%;
+    width: 54px;
+  }
+
+  .winter-tree--2 {
+    left: 10%;
+    width: 72px;
+    bottom: 38px;
+  }
+
+  .winter-tree--3 {
+    left: 28%;
+    width: 44px;
+  }
+
+  .winter-tree--4 {
+    right: 22%;
+    width: 48px;
+  }
+
+  .winter-tree--5 {
+    right: 6%;
+    width: 76px;
+    bottom: 38px;
+  }
+
+  .winter-tree--6 {
+    right: 0;
+    width: 52px;
+  }
+
+  .winter-cat {
+    left: calc(10% + 26px);
+    bottom: 26px;
+    width: 38px;
   }
 
   .winter-track {
@@ -1129,5 +1776,39 @@ body.winter-theme .upload-preview__item {
     left: 70%;
     bottom: 24px;
     width: 74px;
+  }
+
+  .winter-builders {
+    left: calc(70% - 50px);
+    bottom: 22px;
+    width: 200px;
+    height: 115px;
+  }
+
+  .winter-builder {
+    width: 44px;
+  }
+
+  .winter-builder--1 {
+    left: 0;
+  }
+
+  .winter-builder--2 {
+    left: 68px;
+  }
+
+  .winter-builder--3 {
+    left: 136px;
+    width: 42px;
+  }
+
+  .winter-builders__snowball {
+    left: 52px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .winter-santa {
+    width: 220px;
   }
 }
