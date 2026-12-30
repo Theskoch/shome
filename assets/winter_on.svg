@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280">
+  <defs>
+    <style>
+      .snow-line {
+        fill: none;
+        stroke: #e8f6ff;
+        stroke-width: 17px;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .snow-center {
+        fill: #e8f6ff;
+      }
+    </style>
+  </defs>
+  <g class="snow-line">
+    <line x1="140" y1="34" x2="140" y2="246"/>
+    <line x1="48" y1="87" x2="232" y2="193"/>
+    <line x1="232" y1="87" x2="48" y2="193"/>
+    <path d="M116 64 L140 88 L164 64"/>
+    <path d="M116 216 L140 192 L164 216"/>
+    <path d="M70 113 L98 104 L94 76"/>
+    <path d="M186 76 L182 104 L210 113"/>
+    <path d="M70 167 L94 176 L98 204"/>
+    <path d="M210 167 L186 176 L182 204"/>
+  </g>
+  <circle class="snow-center" cx="140" cy="140" r="14"/>
+</svg>

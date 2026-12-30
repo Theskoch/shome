@@ -16,7 +16,15 @@
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var isLoginPage = document.body.classList.contains('login-page');
-  document.body.classList.add('winter-theme');
+  var WINTER_STORAGE_KEY = 'shome_winter_theme';
+  var storedWinter = null;
+  try {
+    storedWinter = window.localStorage.getItem(WINTER_STORAGE_KEY);
+  } catch (error) {
+    storedWinter = null;
+  }
+  var winterEnabled = storedWinter !== '0';
+  document.body.classList.toggle('winter-theme', winterEnabled);
 
   /* ------------------------------------------------------------------ */
   /* Snow canvas                                                         */
@@ -219,36 +227,38 @@
     '</div>',
     '<div class="winter-cat" data-winter-cat>',
     '  <svg class="winter-cat__svg" viewBox="0 0 96 84" aria-hidden="true">',
-    '    <ellipse cx="48" cy="78" rx="27" ry="4" fill="#06182b" opacity=".3"/>',
-    '    <g class="cat-tail">',
-    '      <path d="M22 54 Q4 46 6 22 Q11 38 28 45 Z" fill="#d08a47" stroke="#9d5f2d" stroke-width="1.5"/>',
+    '    <g transform="translate(96 0) scale(-1 1)">',
+    '      <ellipse cx="48" cy="78" rx="27" ry="4" fill="#06182b" opacity=".3"/>',
+    '      <g class="cat-tail">',
+    '        <path d="M22 54 Q4 46 6 22 Q11 38 28 45 Z" fill="#d08a47" stroke="#9d5f2d" stroke-width="1.5"/>',
+    '      </g>',
+    '      <g class="cat-leg cat-leg--back-far">',
+    '        <path d="M29 64 L27 75 Q26 78 30 78 L34 78 Q36 78 35 75 L34 64 Z" fill="#b97238" stroke="#8f5428" stroke-width="1.3"/>',
+    '      </g>',
+    '      <g class="cat-leg cat-leg--front-far">',
+    '        <path d="M60 64 L61 75 Q61 78 65 78 L68 78 Q70 78 69 75 L67 64 Z" fill="#b97238" stroke="#8f5428" stroke-width="1.3"/>',
+    '      </g>',
+    '      <g class="cat-leg cat-leg--back-near">',
+    '        <path d="M35 64 L34 76 Q33 79 37 79 L41 79 Q43 79 42 76 L41 64 Z" fill="#d99653" stroke="#9d5f2d" stroke-width="1.4"/>',
+    '      </g>',
+    '      <g class="cat-leg cat-leg--front-near">',
+    '        <path d="M67 62 L68 75 Q68 79 72 79 L76 79 Q78 79 77 75 L74 62 Z" fill="#d99653" stroke="#9d5f2d" stroke-width="1.4"/>',
+    '      </g>',
+    '      <ellipse cx="46" cy="56" rx="26" ry="15" fill="#d99653" stroke="#9d5f2d" stroke-width="1.5"/>',
+    '      <path d="M36 47 L46 46 M38 54 L49 53 M40 61 L48 60" stroke="#b87438" stroke-width="2.5" stroke-linecap="round"/>',
+    '      <circle cx="71" cy="39" r="14" fill="#e0a15f" stroke="#9d5f2d" stroke-width="1.5"/>',
+    '      <path d="M60 29 L62 15 L70 26 Z M74 26 L82 15 L83 30 Z" fill="#d99653" stroke="#9d5f2d" stroke-width="1.5" stroke-linejoin="round"/>',
+    '      <path d="M62 27 L63 20 L67 26 Z M76 26 L80 20 L81 28 Z" fill="#f5cfa7"/>',
+    '      <circle cx="77" cy="38" r="1.9" fill="#26313d"/>',
+    '      <circle cx="84" cy="43" r="2" fill="#c9786b"/>',
+    '      <path d="M78 48 Q82 50 85 47" fill="none" stroke="#7c4a2a" stroke-width="1.4" stroke-linecap="round"/>',
+    '      <path d="M82 43 L92 40 M82 45 L93 46 M72 45 L62 48 M73 47 L63 54" stroke="#f4e3c8" stroke-width="1.1" stroke-linecap="round" opacity=".9"/>',
+    '      <path class="winter-cat__stream" d="M22 60 Q12 60 5 68" fill="none" stroke="#ffd84d" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="5 3"/>',
+    '      <path class="winter-cat__stream" d="M22 65 Q14 69 8 71" fill="none" stroke="#ffd84d" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 4"/>',
     '    </g>',
-    '    <g class="cat-leg cat-leg--back-far">',
-    '      <path d="M29 64 L27 75 Q26 78 30 78 L34 78 Q36 78 35 75 L34 64 Z" fill="#b97238" stroke="#8f5428" stroke-width="1.3"/>',
-    '    </g>',
-    '    <g class="cat-leg cat-leg--front-far">',
-    '      <path d="M60 64 L61 75 Q61 78 65 78 L68 78 Q70 78 69 75 L67 64 Z" fill="#b97238" stroke="#8f5428" stroke-width="1.3"/>',
-    '    </g>',
-    '    <g class="cat-leg cat-leg--back-near">',
-    '      <path d="M35 64 L34 76 Q33 79 37 79 L41 79 Q43 79 42 76 L41 64 Z" fill="#d99653" stroke="#9d5f2d" stroke-width="1.4"/>',
-    '    </g>',
-    '    <g class="cat-leg cat-leg--front-near">',
-    '      <path d="M67 62 L68 75 Q68 79 72 79 L76 79 Q78 79 77 75 L74 62 Z" fill="#d99653" stroke="#9d5f2d" stroke-width="1.4"/>',
-    '    </g>',
-    '    <ellipse cx="46" cy="56" rx="26" ry="15" fill="#d99653" stroke="#9d5f2d" stroke-width="1.5"/>',
-    '    <path d="M36 47 L46 46 M38 54 L49 53 M40 61 L48 60" stroke="#b87438" stroke-width="2.5" stroke-linecap="round"/>',
-    '    <circle cx="71" cy="39" r="14" fill="#e0a15f" stroke="#9d5f2d" stroke-width="1.5"/>',
-    '    <path d="M60 29 L62 15 L70 26 Z M74 26 L82 15 L83 30 Z" fill="#d99653" stroke="#9d5f2d" stroke-width="1.5" stroke-linejoin="round"/>',
-    '    <path d="M62 27 L63 20 L67 26 Z M76 26 L80 20 L81 28 Z" fill="#f5cfa7"/>',
-    '    <circle cx="77" cy="38" r="1.9" fill="#26313d"/>',
-    '    <circle cx="84" cy="43" r="2" fill="#c9786b"/>',
-    '    <path d="M78 48 Q82 50 85 47" fill="none" stroke="#7c4a2a" stroke-width="1.4" stroke-linecap="round"/>',
-    '    <path d="M82 43 L92 40 M82 45 L93 46 M72 45 L62 48 M73 47 L63 54" stroke="#f4e3c8" stroke-width="1.1" stroke-linecap="round" opacity=".9"/>',
-    '    <path class="winter-cat__stream" d="M22 60 Q12 60 5 68" fill="none" stroke="#ffd84d" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="5 3"/>',
-    '    <path class="winter-cat__stream" d="M22 65 Q14 69 8 71" fill="none" stroke="#ffd84d" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 4"/>',
-    '    <ellipse class="winter-cat__puddle" cx="7" cy="76" rx="5" ry="1.8" fill="#ffd966"/>',
     '  </svg>',
     '</div>',
+    '<span class="winter-puddle" data-winter-puddle></span>',
     '<div class="winter-drift winter-drift--back"></div>',
     '<div class="winter-track">',
     '  <div class="winter-track__sleepers"></div>',
@@ -393,17 +403,17 @@
     '      <rect x="270" y="44" width="26" height="35" rx="4" fill="#1b4566" stroke="#a9cbe8" stroke-width="2"/>',
     '      <rect x="261" y="37" width="44" height="12" rx="6" fill="#f1f9ff" stroke="#bcd8f1" stroke-width="1.5"/>',
     '      <path d="M263 42 Q283 36 303 42" fill="none" stroke="#ffffff" stroke-width="3" opacity=".9"/>',
-    '      <rect x="160" y="116" width="155" height="12" rx="5" fill="#14344d"/>',
+    '      <rect x="150" y="116" width="165" height="12" rx="5" fill="#14344d"/>',
     '      <rect x="307" y="69" width="18" height="28" rx="5" fill="#173d5b" stroke="#a9cbe8" stroke-width="1.5"/>',
     '      <circle cx="335" cy="84" r="22" fill="url(#wGlow)" class="winter-train__glow"/>',
     '      <circle cx="335" cy="84" r="11" fill="#ffe9a6" stroke="#b68b35" stroke-width="2"/>',
     '      <circle cx="335" cy="84" r="5" fill="#fffbe8"/>',
     '      <path d="M311 121 L357 132 L357 141 H301 Z" fill="#16364f" stroke="#a9cbe8" stroke-width="1.5" stroke-linejoin="round"/>',
     '      <path d="M318 124 L350 132" stroke="#c94848" stroke-width="4"/>',
-    '      <g class="winter-wheel" style="transform-origin:174px 132px">',
-    '        <circle cx="174" cy="132" r="17" fill="#102a40" stroke="#d5e6f7" stroke-width="3"/>',
-    '        <path d="M174 117 V147 M159 132 H189 M163 121 L185 143 M185 121 L163 143" stroke="#8fb4d4" stroke-width="2"/>',
-    '        <circle cx="174" cy="132" r="4.5" fill="#e7f3ff"/>',
+    '      <g class="winter-wheel" style="transform-origin:163px 126px">',
+    '        <circle cx="163" cy="126" r="24" fill="#102a40" stroke="#d5e6f7" stroke-width="3.5"/>',
+    '        <path d="M163 103 V149 M140 126 H186 M147 110 L179 142 M179 110 L147 142" stroke="#8fb4d4" stroke-width="2.4"/>',
+    '        <circle cx="163" cy="126" r="6" fill="#e7f3ff"/>',
     '      </g>',
     '      <g class="winter-wheel" style="transform-origin:214px 132px">',
     '        <circle cx="214" cy="132" r="17" fill="#102a40" stroke="#d5e6f7" stroke-width="3"/>',
@@ -424,8 +434,8 @@
     '        <circle cx="330" cy="136" r="12" fill="#102a40" stroke="#d5e6f7" stroke-width="3"/>',
     '        <circle cx="330" cy="136" r="4" fill="#e7f3ff"/>',
     '      </g>',
-    '      <rect x="164" y="127" width="136" height="4" rx="2" fill="#c9dff5"/>',
-    '      <circle cx="174" cy="129" r="3" fill="#c94848"/>',
+    '      <rect x="153" y="125" width="147" height="4" rx="2" fill="#c9dff5"/>',
+    '      <circle cx="163" cy="126" r="3.4" fill="#c94848"/>',
     '      <circle cx="214" cy="129" r="3" fill="#c94848"/>',
     '      <circle cx="254" cy="129" r="3" fill="#c94848"/>',
     '      <circle cx="294" cy="129" r="3" fill="#c94848"/>',
@@ -441,6 +451,7 @@
   var buildersEl = scene.querySelector('[data-winter-builders]');
   var chimneyEl = scene.querySelector('[data-winter-chimney]');
   var catEl = scene.querySelector('[data-winter-cat]');
+  var puddleEl = scene.querySelector('[data-winter-puddle]');
 
   /* ------------------------------------------------------------------ */
   /* Santa layer (behind the cards)                                      */
@@ -583,12 +594,13 @@
   var snowmanLeft = 0;
   var catWidth = 58;
   var catTargetLeft = 0;
-  var catStartX = -200;
-  var catExitX = 2000;
-  var catWalkStartMs = 4800;
-  var catArriveMs = 9200;
-  var catPeeEndMs = 16800;
-  var catExitEndMs = 21300;
+  var catStartX = 200;
+  var catExitX = -200;
+  var catWalkInMs = 2200;
+  var catPeeStartMs = 2200;
+  var catPeeEndMs = 8200;
+  var catWalkOutMs = 10000;
+  var catExitEndMs = 18200;
 
   function measureScene() {
     viewportWidth = window.innerWidth || 1;
@@ -598,42 +610,74 @@
     if (catEl) {
       catWidth = catEl.offsetWidth || 58;
       catTargetLeft = catEl.offsetLeft || 0;
-      catStartX = -(catTargetLeft + catWidth + 40);
-      catExitX = viewportWidth - catTargetLeft + 40;
+      catStartX = viewportWidth - catTargetLeft + 40;
+      catExitX = -(catTargetLeft + catWidth + 40);
+      var distIn = Math.max(40, catStartX);
+      var distOut = Math.max(40, -catExitX);
+      var speedIn = Math.max(92, viewportWidth * 0.085);
+      var speedOut = speedIn * 1.12;
+      catWalkInMs = (distIn / speedIn) * 1000;
+      catPeeStartMs = catWalkInMs;
+      catPeeEndMs = catPeeStartMs + 6000;
+      catWalkOutMs = (distOut / speedOut) * 1000;
+      catExitEndMs = catPeeEndMs + catWalkOutMs;
     }
   }
 
-  function updateCat(pos) {
+  function hideCatAndPuddle() {
+    if (catEl) {
+      catEl.classList.remove('is-walking', 'is-peeing');
+      catEl.style.opacity = '0';
+      catEl.style.transform = 'translate3d(' + catStartX.toFixed(1) + 'px, 0, 0)';
+    }
+    if (puddleEl) {
+      puddleEl.classList.remove('is-visible');
+    }
+  }
+
+  function updateCat(pos, cycle) {
     if (!catEl) {
       return;
     }
+    // Cat appears once per ten train passes; on page load cycle = 0 so both appear.
+    if (cycle % 10 !== 0) {
+      hideCatAndPuddle();
+      return;
+    }
+
     var x = catStartX;
     var visible = false;
     var walking = false;
     var peeing = false;
 
-    if (pos >= catWalkStartMs && pos < catArriveMs) {
-      var walkIn = (pos - catWalkStartMs) / (catArriveMs - catWalkStartMs);
+    if (pos < catWalkInMs) {
+      var walkIn = pos / catWalkInMs;
       x = catStartX + (0 - catStartX) * walkIn;
       visible = true;
       walking = true;
-    } else if (pos >= catArriveMs && pos < catPeeEndMs) {
+    } else if (pos < catPeeEndMs) {
       x = 0;
       visible = true;
       peeing = true;
-    } else if (pos >= catPeeEndMs && pos < catExitEndMs) {
-      var walkOut = (pos - catPeeEndMs) / (catExitEndMs - catPeeEndMs);
-      x = 0 + (catExitX - 0) * walkOut;
+    } else if (pos < catExitEndMs) {
+      var walkOut = (pos - catPeeEndMs) / catWalkOutMs;
+      x = catExitX * walkOut;
       visible = true;
       walking = true;
     } else if (pos >= catExitEndMs) {
       x = catExitX;
+      visible = false;
     }
 
     catEl.style.transform = 'translate3d(' + x.toFixed(1) + 'px, 0, 0)';
     catEl.style.opacity = visible ? '1' : '0';
     catEl.classList.toggle('is-walking', walking);
     catEl.classList.toggle('is-peeing', peeing);
+
+    if (puddleEl) {
+      var puddleVisible = pos >= catPeeStartMs + 1200 && pos < cycleMs;
+      puddleEl.classList.toggle('is-visible', puddleVisible);
+    }
   }
 
   function spawnPuff(className, x, y, styles) {
@@ -728,7 +772,7 @@
       if (buildersEl) {
         buildersEl.classList.remove('is-active');
       }
-    }, 6100);
+    }, 7300);
   }
 
   function triggerHit() {
@@ -747,6 +791,88 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Theme toggle with persisted state                                   */
+  /* ------------------------------------------------------------------ */
+
+  function clearTransientEffects() {
+    var nodes = document.querySelectorAll('.winter-smoke, .winter-puff, .winter-gift');
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].parentNode) {
+        nodes[i].parentNode.removeChild(nodes[i]);
+      }
+    }
+  }
+
+  function setWinterEnabled(enabled, persist) {
+    winterEnabled = !!enabled;
+    document.body.classList.toggle('winter-theme', winterEnabled);
+    if (persist) {
+      try {
+        window.localStorage.setItem(WINTER_STORAGE_KEY, winterEnabled ? '1' : '0');
+      } catch (error) {
+        /* localStorage may be unavailable, theme still toggles for this page. */
+      }
+    }
+    updateToggleButton();
+    clearTransientEffects();
+    resetSnowmanInstant();
+    hideCatAndPuddle();
+    if (santaEl) {
+      santaActive = false;
+      santaEl.classList.remove('is-visible');
+      santaEl.style.transform = 'translate3d(-9999px,0,0)';
+    }
+    if (winterEnabled) {
+      startTime = performance.now();
+      lastFrame = startTime;
+      lastCycle = -1;
+      lastSmoke = 0;
+      santaNextAt = startTime;
+      resizeSnow();
+      measureScene();
+      updateCat(0, 0);
+      if (!reduceMotion) {
+        drawSnow(0, 0);
+      }
+    }
+  }
+
+  var toggleButton = null;
+
+  function updateToggleButton() {
+    if (!toggleButton) {
+      return;
+    }
+    var icon = toggleButton.querySelector('img');
+    if (icon) {
+      icon.src = winterEnabled ? '/assets/winter_on.svg' : '/assets/winter_off.svg';
+      icon.alt = '';
+    }
+    toggleButton.classList.toggle('is-active', winterEnabled);
+    toggleButton.setAttribute('aria-pressed', winterEnabled ? 'true' : 'false');
+    toggleButton.setAttribute('aria-label', winterEnabled ? 'Выключить зимнюю тему' : 'Включить зимнюю тему');
+    toggleButton.title = winterEnabled ? 'Выключить зимнюю тему' : 'Включить зимнюю тему';
+  }
+
+  function setupWinterToggle() {
+    var actions = document.querySelector('.page-actions');
+    if (!actions || actions.querySelector('#toggle-winter-theme')) {
+      return;
+    }
+    toggleButton = document.createElement('button');
+    toggleButton.type = 'button';
+    toggleButton.id = 'toggle-winter-theme';
+    toggleButton.className = 'icon-button winter-toggle';
+    toggleButton.innerHTML = '<img class="icon-button__img" alt="" aria-hidden="true" />';
+    actions.appendChild(toggleButton);
+    updateToggleButton();
+    toggleButton.addEventListener('click', function () {
+      setWinterEnabled(!winterEnabled, true);
+      toggleButton.blur();
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Animation loop                                                      */
   /* ------------------------------------------------------------------ */
 
@@ -758,6 +884,11 @@
     lastFrame = now;
     time += dt;
 
+    if (!winterEnabled) {
+      window.requestAnimationFrame(frame);
+      return;
+    }
+
     if (!reduceMotion) {
       drawSnow(dt, time);
       updateSanta(now);
@@ -765,7 +896,7 @@
       var elapsed = now - startTime;
       var cycle = Math.floor(elapsed / cycleMs);
       var pos = elapsed - cycle * cycleMs;
-      updateCat(pos);
+      updateCat(pos, cycle);
 
       if (cycle !== lastCycle) {
         lastCycle = cycle;
@@ -799,6 +930,7 @@
 
   resizeSnow();
   measureScene();
+  setupWinterToggle();
 
   var resizeRaf = null;
   window.addEventListener('resize', function () {
@@ -815,9 +947,9 @@
     trainEl.style.transform = 'translate3d(' + Math.max(20, (window.innerWidth - trainWidth) / 2) + 'px, 0, 0)';
   } else {
     trainEl.style.transform = 'translate3d(' + (-trainWidth - 200) + 'px, 0, 0)';
-    updateCat(0);
+    updateCat(0, 0);
     drawSnow(0, 0);
     santaNextAt = performance.now();
-    window.requestAnimationFrame(frame);
   }
+  window.requestAnimationFrame(frame);
 })();

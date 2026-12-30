@@ -743,15 +743,38 @@ body.winter-theme .upload-preview__item {
 /* Кот под ёлкой: идёт лапками к ёлочке, писает попой к ней и уходит */
 .winter-cat {
   position: absolute;
-  left: calc(12% + 53px);
-  bottom: 34px;
+  left: auto;
+  right: calc(7% + 61px);
+  bottom: 52px;
   width: 58px;
   z-index: 3;
   opacity: 0;
   pointer-events: none;
-  transform: translate3d(-200px, 0, 0);
+  transform: translate3d(200px, 0, 0);
   will-change: transform;
   filter: drop-shadow(0 4px 5px rgba(4, 18, 34, 0.28));
+}
+
+.winter-puddle {
+  position: absolute;
+  right: calc(7% + 44px);
+  bottom: 52px;
+  width: 34px;
+  height: 9px;
+  border-radius: 50%;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.6);
+  transform-origin: center;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  background: radial-gradient(ellipse at 42% 38%, #ffe98f 0%, #efc247 58%, #c99a2d 100%);
+  box-shadow: 0 0 8px rgba(255, 220, 105, 0.35);
+}
+
+.winter-puddle.is-visible {
+  opacity: 0.9;
+  transform: scale(1);
 }
 
 .winter-cat__svg {
@@ -789,18 +812,13 @@ body.winter-theme .upload-preview__item {
   animation: cat-tail-wiggle 0.55s ease-in-out infinite alternate;
 }
 
-.winter-cat__stream,
-.winter-cat__puddle {
+.winter-cat__stream {
   opacity: 0;
 }
 
 .winter-cat.is-peeing .winter-cat__stream {
   opacity: 0.95;
   animation: cat-stream-flow 0.35s linear infinite;
-}
-
-.winter-cat.is-peeing .winter-cat__puddle {
-  opacity: 0.8;
 }
 
 @keyframes cat-walk-bob {
@@ -1070,52 +1088,52 @@ body.winter-theme .upload-preview__item {
 }
 
 .winter-snowman.is-building .snowman__part--base {
-  animation-delay: 0.25s;
-}
-
-.winter-snowman.is-building .snowman__part--body {
-  animation-delay: 0.75s;
-}
-
-.winter-snowman.is-building .snowman__part--button-3 {
-  animation-delay: 1.05s;
-}
-
-.winter-snowman.is-building .snowman__part--button-4 {
-  animation-delay: 1.2s;
-}
-
-.winter-snowman.is-building .snowman__part--middle {
   animation-delay: 1.45s;
 }
 
+.winter-snowman.is-building .snowman__part--body {
+  animation-delay: 1.8s;
+}
+
+.winter-snowman.is-building .snowman__part--button-3 {
+  animation-delay: 2.1s;
+}
+
+.winter-snowman.is-building .snowman__part--button-4 {
+  animation-delay: 2.25s;
+}
+
+.winter-snowman.is-building .snowman__part--middle {
+  animation-delay: 2.5s;
+}
+
 .winter-snowman.is-building .snowman__part--button-1 {
-  animation-delay: 1.82s;
+  animation-delay: 2.8s;
 }
 
 .winter-snowman.is-building .snowman__part--button-2 {
-  animation-delay: 1.98s;
+  animation-delay: 2.95s;
 }
 
 .winter-snowman.is-building .snowman__part--head {
-  animation-delay: 2.15s;
+  animation-delay: 3.15s;
 }
 
 .winter-snowman.is-building .snowman__part--arm-left,
 .winter-snowman.is-building .snowman__part--arm-right {
-  animation-delay: 2.35s;
+  animation-delay: 3.35s;
 }
 
 .winter-snowman.is-building .snowman__part--scarf {
-  animation-delay: 2.45s;
+  animation-delay: 3.48s;
 }
 
 .winter-snowman.is-building .snowman__part--nose {
-  animation-delay: 2.6s;
+  animation-delay: 3.62s;
 }
 
 .winter-snowman.is-building .snowman__part--hat {
-  animation-delay: 2.72s;
+  animation-delay: 3.75s;
 }
 
 @keyframes snowman-base-hit {
@@ -1351,19 +1369,19 @@ body.winter-theme .upload-preview__item {
 }
 
 .winter-builders.is-active .winter-builder--1 {
-  animation: builder-left 6.1s ease-in-out both;
+  animation: builder-left 7.2s ease-in-out both;
 }
 
 .winter-builders.is-active .winter-builder--2 {
-  animation: builder-right 6.1s ease-in-out both;
+  animation: builder-right 7.2s ease-in-out both;
 }
 
 .winter-builders.is-active .winter-builder--3 {
-  animation: builder-right-far 6.1s ease-in-out both;
+  animation: builder-right-far 7.2s ease-in-out both;
 }
 
 .winter-builders.is-active .winter-builders__snowball {
-  animation: builder-snowball 6.1s ease-in-out both;
+  animation: builder-snowball 7.2s ease-in-out both;
 }
 
 .winter-builder .kid-arm-left,
@@ -1389,165 +1407,178 @@ body.winter-theme .upload-preview__item {
 
 @keyframes builder-left {
   0% {
-    transform: translate(-160px, 0) rotate(0deg);
+    transform: translate(-290px, 0) rotate(0deg);
     opacity: 0;
   }
-  5% {
-    opacity: 1;
+  6% {
+    opacity: 0;
   }
   16% {
-    transform: translate(-4px, 0) rotate(0deg);
     opacity: 1;
   }
-  22% {
+  26% {
+    transform: translate(-18px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  34% {
     transform: translate(0, -4px) rotate(-4deg);
   }
-  30% {
+  42% {
     transform: translate(0, 0) rotate(3deg);
   }
-  38% {
-    transform: translate(0, -5px) rotate(-4deg);
+  48% {
+    transform: translate(0, -4px) rotate(-4deg);
   }
-  46% {
+  56% {
     transform: translate(0, 0) rotate(3deg);
-  }
-  54% {
-    transform: translate(0, -5px) rotate(-4deg);
   }
   62% {
-    transform: translate(0, 0) rotate(2deg);
+    transform: translate(0, -4px) rotate(-4deg);
   }
-  72% {
-    transform: translate(0, -3px) rotate(-3deg);
+  70% {
+    transform: translate(0, 0) rotate(0deg);
     opacity: 1;
   }
   78% {
-    transform: translate(-8px, 0) rotate(0deg);
+    transform: translate(-14px, 0) rotate(0deg);
     opacity: 1;
   }
-  90%,
+  91% {
+    transform: translate(-190px, 0) rotate(0deg);
+    opacity: 0.45;
+  }
   100% {
-    transform: translate(-170px, 0) rotate(0deg);
+    transform: translate(-310px, 0) rotate(0deg);
     opacity: 0;
   }
 }
 
 @keyframes builder-right {
   0% {
-    transform: translate(170px, 0) rotate(0deg);
+    transform: translate(300px, 0) rotate(0deg);
     opacity: 0;
   }
-  5% {
-    opacity: 1;
+  6% {
+    opacity: 0;
   }
   16% {
-    transform: translate(4px, 0) rotate(0deg);
     opacity: 1;
   }
-  22% {
+  26% {
+    transform: translate(18px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  34% {
     transform: translate(0, -4px) rotate(4deg);
   }
-  30% {
+  42% {
     transform: translate(0, 0) rotate(-3deg);
   }
-  38% {
-    transform: translate(0, -5px) rotate(4deg);
+  48% {
+    transform: translate(0, -4px) rotate(4deg);
   }
-  46% {
+  56% {
     transform: translate(0, 0) rotate(-3deg);
-  }
-  54% {
-    transform: translate(0, -5px) rotate(4deg);
   }
   62% {
-    transform: translate(0, 0) rotate(-2deg);
+    transform: translate(0, -4px) rotate(4deg);
   }
-  72% {
-    transform: translate(0, -3px) rotate(3deg);
+  70% {
+    transform: translate(0, 0) rotate(0deg);
     opacity: 1;
   }
   78% {
-    transform: translate(8px, 0) rotate(0deg);
+    transform: translate(14px, 0) rotate(0deg);
     opacity: 1;
   }
-  90%,
+  91% {
+    transform: translate(200px, 0) rotate(0deg);
+    opacity: 0.45;
+  }
   100% {
-    transform: translate(180px, 0) rotate(0deg);
+    transform: translate(320px, 0) rotate(0deg);
     opacity: 0;
   }
 }
 
 @keyframes builder-right-far {
   0% {
-    transform: translate(210px, 0) rotate(0deg);
+    transform: translate(340px, 0) rotate(0deg);
     opacity: 0;
   }
-  5% {
-    opacity: 1;
+  6% {
+    opacity: 0;
   }
   16% {
-    transform: translate(6px, 0) rotate(0deg);
     opacity: 1;
   }
-  22% {
+  26% {
+    transform: translate(22px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  34% {
     transform: translate(0, -4px) rotate(4deg);
   }
-  30% {
+  42% {
     transform: translate(0, 0) rotate(-3deg);
   }
-  38% {
-    transform: translate(0, -5px) rotate(4deg);
+  48% {
+    transform: translate(0, -4px) rotate(4deg);
   }
-  46% {
+  56% {
     transform: translate(0, 0) rotate(-3deg);
-  }
-  54% {
-    transform: translate(0, -5px) rotate(4deg);
   }
   62% {
-    transform: translate(0, 0) rotate(-2deg);
+    transform: translate(0, -4px) rotate(4deg);
   }
-  72% {
-    transform: translate(0, -3px) rotate(3deg);
+  70% {
+    transform: translate(0, 0) rotate(0deg);
     opacity: 1;
   }
   78% {
-    transform: translate(10px, 0) rotate(0deg);
+    transform: translate(18px, 0) rotate(0deg);
     opacity: 1;
   }
-  90%,
+  91% {
+    transform: translate(230px, 0) rotate(0deg);
+    opacity: 0.45;
+  }
   100% {
-    transform: translate(220px, 0) rotate(0deg);
+    transform: translate(350px, 0) rotate(0deg);
     opacity: 0;
   }
 }
 
 @keyframes builder-snowball {
   0% {
-    transform: translate(-150px, 0) scale(0.2);
+    transform: translate(-230px, 0) scale(0.15) rotate(0deg);
     opacity: 0;
   }
   10% {
+    opacity: 0;
+  }
+  18% {
+    transform: translate(-110px, 0) scale(0.65) rotate(50deg);
     opacity: 1;
   }
-  20% {
-    transform: translate(0, 0) scale(1) rotate(0deg);
+  28% {
+    transform: translate(-18px, 0) scale(1) rotate(95deg);
     opacity: 1;
   }
-  35% {
-    transform: translate(16px, -2px) scale(1.15) rotate(90deg);
+  38% {
+    transform: translate(14px, -2px) scale(1.15) rotate(145deg);
     opacity: 1;
   }
-  55% {
-    transform: translate(42px, -38px) scale(0.9) rotate(180deg);
+  54% {
+    transform: translate(42px, -38px) scale(0.9) rotate(210deg);
     opacity: 1;
   }
-  64% {
-    transform: translate(50px, -52px) scale(0.1) rotate(220deg);
+  66% {
+    transform: translate(50px, -52px) scale(0.1) rotate(250deg);
     opacity: 0;
   }
   100% {
-    transform: translate(50px, -52px) scale(0.1) rotate(220deg);
+    transform: translate(50px, -52px) scale(0.1) rotate(250deg);
     opacity: 0;
   }
 }
@@ -1734,7 +1765,7 @@ body.winter-theme .upload-preview__item {
   .winter-train.is-moving .winter-train__glow,
   .winter-cat,
   .winter-cat__stream,
-  .winter-cat__puddle,
+  .winter-puddle,
   .winter-builder,
   .winter-builders__snowball,
   .winter-smoke,
@@ -1750,9 +1781,12 @@ body.winter-theme .upload-preview__item {
     opacity: 1;
     transform: none;
   }
-  .winter-cat__stream,
-  .winter-cat__puddle {
+  .winter-cat__stream {
     opacity: 0.85;
+  }
+  .winter-puddle {
+    opacity: 0.85;
+    transform: scale(1);
   }
 }
 
@@ -1799,9 +1833,17 @@ body.winter-theme .upload-preview__item {
   }
 
   .winter-cat {
-    left: calc(10% + 38px);
-    bottom: 28px;
+    right: calc(6% + 24px);
+    left: auto;
+    bottom: 42px;
     width: 42px;
+  }
+
+  .winter-puddle {
+    right: calc(6% + 18px);
+    bottom: 42px;
+    width: 24px;
+    height: 7px;
   }
 
   .winter-track {
@@ -1864,4 +1906,20 @@ body.winter-theme .upload-preview__item {
   .winter-santa {
     width: 220px;
   }
+}
+
+/* Переключатель зимней темы */
+body:not(.winter-theme) .winter-snow,
+body:not(.winter-theme) .winter-scene,
+body:not(.winter-theme) .winter-santa-layer,
+body:not(.winter-theme) .winter-smoke,
+body:not(.winter-theme) .winter-puff,
+body:not(.winter-theme) .winter-gift {
+  display: none !important;
+}
+
+body.winter-theme .winter-toggle.is-active {
+  background: rgba(76, 150, 220, 0.5) !important;
+  border-color: rgba(191, 230, 255, 0.9) !important;
+  box-shadow: 0 0 16px rgba(130, 200, 255, 0.45);
 }
